@@ -1,0 +1,22 @@
+---
+import { hubLinks } from '../data/links';
+---
+
+<section class="section wrap" id="links">
+  <p class="section-kicker">@ItsDamiks</p>
+  <h2>Content & links</h2>
+  <div class="links-grid">
+    {
+      hubLinks.map((link) => (
+        <a
+          class="card link-card"
+          href={link.href}
+          {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          <h3 class="link-name">{link.name}</h3>
+          <p>{link.detail}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>

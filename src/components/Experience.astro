@@ -1,0 +1,33 @@
+---
+import { experience } from '../data/experience';
+---
+
+<section class="section wrap" id="experience">
+  <p class="section-kicker">Career</p>
+  <h2>Experience</h2>
+  <ol class="timeline">
+    {
+      experience.map((item) => (
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card timeline-card">
+            <h3>{item.company}</h3>
+            <div class="roles">
+              {item.roles.map((role) => (
+                <div class="role-line">
+                  <span class="role-title">{role.title}</span>
+                  <span class="role-period">{role.period}</span>
+                </div>
+              ))}
+            </div>
+            <ul>
+              {item.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</section>
