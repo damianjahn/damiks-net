@@ -1,0 +1,22 @@
+---
+import { skills } from '../data/skills';
+---
+
+<section class="section wrap" id="skills" aria-labelledby="skills-heading">
+  <p class="section-kicker">Toolkit</p>
+  <h2 id="skills-heading">Skills</h2>
+  <div class="skill-groups">
+    {
+      skills.map((group) => (
+        <div class="skill-group">
+          <h3>{group.title}</h3>
+          <div class="chips">
+            {group.items.map((item) => (
+              <span class="chip">{item}</span>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
