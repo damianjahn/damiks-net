@@ -1,6 +1,5 @@
 ---
 import { feedData } from '../data/feeds';
-import { featuredXPosts } from '../data/featured-x';
 import { site } from '../data/site';
 
 const formatDate = (value: string) =>
@@ -28,8 +27,7 @@ const excerpt = (text: string, max = 180) => {
   return `${clean.slice(0, max).trimEnd()}…`;
 };
 
-const hasLiveItems =
-  feedData.threads.length > 0 || feedData.strava.length > 0 || featuredXPosts.length > 0;
+const hasLiveItems = feedData.threads.length > 0 || feedData.strava.length > 0;
 ---
 
 <div class="activity" id="updates">
@@ -46,10 +44,6 @@ const hasLiveItems =
         <a class="card activity-cta" href={site.strava} target="_blank" rel="noopener noreferrer">
           <h3 class="link-name">Strava</h3>
           <p>See recent runs and activities.</p>
-        </a>
-        <a class="card activity-cta" href={site.x} target="_blank" rel="noopener noreferrer">
-          <h3 class="link-name">X</h3>
-          <p>Follow {site.xHandle} for posts and updates.</p>
         </a>
       </div>
     ) : (
@@ -115,35 +109,6 @@ const hasLiveItems =
             <a class="card activity-cta" href={site.strava} target="_blank" rel="noopener noreferrer">
               <h3 class="link-name">View Strava profile</h3>
               <p>Public runs and workouts will appear here after the next sync.</p>
-            </a>
-          )}
-        </div>
-
-        <div class="activity-block">
-          <div class="activity-block-head">
-            <h4>Featured on X</h4>
-            <a href={site.x} target="_blank" rel="noopener noreferrer">
-              {site.xHandle}
-            </a>
-          </div>
-          {featuredXPosts.length > 0 ? (
-            <div class="activity-grid">
-              {featuredXPosts.map((post) => (
-                <a
-                  class="card activity-card"
-                  href={post.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {post.date && <p class="activity-meta">{formatDate(post.date)}</p>}
-                  <p>{post.excerpt}</p>
-                </a>
-              ))}
-            </div>
-          ) : (
-            <a class="card activity-cta" href={site.x} target="_blank" rel="noopener noreferrer">
-              <h3 class="link-name">Follow on X</h3>
-              <p>See the latest posts from {site.xHandle}.</p>
             </a>
           )}
         </div>

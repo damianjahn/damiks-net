@@ -2,16 +2,13 @@ export const site = {
   name: 'Damian Jahn',
   domain: 'damiks.net',
   url: 'https://damiks.net',
-  title: 'Damian Jahn — Senior Software QA Engineer',
+  title: 'Damian Jahn',
   description:
-    'Senior Software QA Engineer specializing in test automation, quality strategy, and connected devices across Smart TV, automotive, and audio/video platforms.',
+    "Hi, I'm Damian. I spend my time exploring AI and tech, building small tools for myself, running and lifting, and listening to way too much Lady Gaga. Most of my day-to-day thoughts live on X, and LinkedIn has the work side.",
   locale: 'en_US',
-  greeting: "Hi, I'm Damian 👋",
-  role: 'Senior Software QA Engineer',
-  roleDetail:
-    'Test Automation, Quality Strategy & Connected Devices (Smart TV, Automotive, Audio/Video).',
+  greeting: "Hi, I'm Damian.",
   intro:
-    'I help ensure reliability across hardware and software ecosystems — from smart TVs and automotive platforms to audio/video interoperability. I work with Python, Pytest, and Selenium, and I lead hands-on release testing and partner interoperability efforts.',
+    'I spend my time exploring AI and tech, building small tools for myself, running and lifting, and listening to way too much Lady Gaga. Most of my day-to-day thoughts live on X, and LinkedIn has the work side.',
   email: 'damian.jahn@icloud.com',
   linkedin: 'https://linkedin.com/in/damian-jahn',
   x: 'https://x.com/itsdamiks',
@@ -23,13 +20,14 @@ export const site = {
   threadsHandle: '@ItsDamiks',
   strava: 'https://www.strava.com/athletes/203557769',
   copyrightStartYear: 2018,
-  beyondWork:
-    'Outside of work I enjoy running, exploring new places, music, and always learning something new.',
+  building:
+    "Small tools and experiments I build to scratch my own itch, from personal trackers and study helpers to AI workflows. Right now it's mostly internal prototypes, and anything useful enough for other people will land here first.",
+  startHereLead: "A few posts that capture what I'm into:",
 } as const;
 
 export const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#work', label: 'Work' },
+  { href: '#now', label: 'Now' },
+  { href: '#building', label: 'Building' },
+  { href: '#start', label: 'Start here' },
   { href: '#links', label: 'Links' },
 ] as const;

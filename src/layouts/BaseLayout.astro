@@ -43,7 +43,7 @@ const pageUrl = new URL(withBase(), siteOrigin).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
+    <meta property="og:image:alt" content={`${site.name} — personal hub`} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={site.xHandle} />
@@ -73,7 +73,6 @@ const pageUrl = new URL(withBase(), siteOrigin).href;
       '@type': 'Person',
       name: site.name,
       url: site.url,
-      jobTitle: site.role,
       email: `mailto:${site.email}`,
       sameAs: [site.linkedin, site.github, site.x, site.instagram, site.threads, site.strava],
     })} />

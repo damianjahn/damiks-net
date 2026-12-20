@@ -1,8 +1,8 @@
 # damiks.net
 
-Personal homepage and professional portfolio for Damian Jahn. Built with [Astro](https://astro.build/) as a static site and hosted on GitHub Pages at [https://damiks.net](https://damiks.net).
+Personal hub for Damian Jahn. Built with [Astro](https://astro.build/) as a static site and hosted on GitHub Pages at [https://damiks.net](https://damiks.net).
 
-Content lives in `src/data/` so experience, stats, skills, and links can be updated without touching layout code.
+Content lives in `src/data/` so the Now list, Start here posts, and links can be updated without touching layout code.
 
 ## Local development
 
@@ -56,15 +56,13 @@ Professional and personal links live in `src/data/links.ts`. The homepage shows 
 
 Until live items are synced, the **Latest from around the web** area shows profile CTAs instead of empty boxes.
 
-### Pin featured X posts
+### Add a Start here post
 
-X's free API cannot read posts, so featured `@ItsDamiks` cards are curated in `src/data/featured-x.ts`.
+Standout X posts live in `src/data/start-here.ts`.
 
-1. Open `src/data/featured-x.ts`.
-2. Add 2–3 objects with a post `url`, short `excerpt`, and optional `date`.
+1. Open `src/data/start-here.ts`.
+2. Append one object with a `title` and post `url`.
 3. Rebuild or merge the change through `testing` → `production`.
-
-Leave the array empty to keep the follow CTA.
 
 ### Optional Threads and Strava auto-sync
 

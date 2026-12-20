@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal homepage and professional portfolio for Damian Jahn (damiks.net)",
+  "description": "Personal hub for Damian Jahn (damiks.net)",
   "engines": {
     "node": ">=22"
   },

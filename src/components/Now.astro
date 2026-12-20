@@ -1,0 +1,13 @@
+---
+import { nowItems } from '../data/now';
+---
+
+<section class="section wrap" id="now">
+  <p class="section-kicker">Currently</p>
+  <h2>Now</h2>
+  <div class="card now-card">
+    <ul class="now-list">
+      {nowItems.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>

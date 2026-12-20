@@ -13,19 +13,14 @@ const headshotFile = headshotCandidates.find((name) =>
 <section class="hero wrap" id="about">
   <div class="hero-copy">
     <h1>{site.greeting}</h1>
-    <p class="role">
-      {site.role}
-      <span>{site.roleDetail}</span>
-    </p>
     <p class="intro">{site.intro}</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href={site.linkedin} target="_blank" rel="noopener noreferrer">
-        LinkedIn
-      </a>
-      <a class="btn btn-secondary" href={site.x} target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-primary" href={site.x} target="_blank" rel="noopener noreferrer">
         X (@ItsDamiks)
       </a>
-      <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email</a>
+      <a class="btn btn-secondary" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
     </div>
   </div>
 

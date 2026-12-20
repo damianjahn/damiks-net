@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+import { startHerePosts } from '../data/start-here';
+---
+
+<section class="section wrap" id="start">
+  <p class="section-kicker">Posts</p>
+  <h2>Start here</h2>
+  <p class="section-lead">{site.startHereLead}</p>
+  <div class="start-grid">
+    {
+      startHerePosts.map((post) => (
+        <a class="card start-card" href={post.url} target="_blank" rel="noopener noreferrer">
+          <h3 class="link-name">{post.title}</h3>
+          <p>Read on X</p>
+        </a>
+      ))
+    }
+  </div>
+</section>
