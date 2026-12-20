@@ -24,5 +24,8 @@ jobs:
       - name: Check
         run: npm run check
 
+      - name: Feed sync fallback
+        run: node scripts/sync-feeds.mjs
+
       - name: Build
         run: npm run build

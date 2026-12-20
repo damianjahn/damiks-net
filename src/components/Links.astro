@@ -1,22 +1,32 @@
 ---
-import { hubLinks } from '../data/links';
+import { linkGroups } from '../data/links';
+import Activity from './Activity.astro';
 ---
 
 <section class="section wrap" id="links">
-  <p class="section-kicker">@ItsDamiks</p>
-  <h2>Content & links</h2>
-  <div class="links-grid">
+  <p class="section-kicker">Connect</p>
+  <h2>Links</h2>
+  <div class="link-groups">
     {
-      hubLinks.map((link) => (
-        <a
-          class="card link-card"
-          href={link.href}
-          {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
-          <h3 class="link-name">{link.name}</h3>
-          <p>{link.detail}</p>
-        </a>
+      linkGroups.map((group) => (
+        <div class="link-group">
+          <h3 class="link-group-title">{group.title}</h3>
+          <div class:list={['link-group-grid', `link-group-${group.id}`]}>
+            {group.links.map((link) => (
+              <a
+                class:list={['card', 'link-card', { 'link-card-featured': link.featured }]}
+                href={link.href}
+                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {link.featured && <span class="link-badge">Primary</span>}
+                <h3 class="link-name">{link.name}</h3>
+                <p>{link.detail}</p>
+              </a>
+            ))}
+          </div>
+        </div>
       ))
     }
   </div>
+  <Activity />
 </section>

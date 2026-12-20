@@ -18,6 +18,10 @@ export const site = {
   xHandle: '@ItsDamiks',
   instagram: 'https://instagram.com/itsdamiks',
   instagramHandle: '@itsdamiks',
+  github: 'https://github.com/damianjahn',
+  threads: 'https://www.threads.com/@itsdamiks',
+  threadsHandle: '@ItsDamiks',
+  strava: 'https://www.strava.com/athletes/203557769',
   copyrightStartYear: 2018,
   beyondWork:
     'Outside of work I enjoy running, exploring new places, music, and always learning something new.',

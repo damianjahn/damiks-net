@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "sync-feeds": "node scripts/sync-feeds.mjs",
     "astro": "astro"
   },
   "dependencies": {
