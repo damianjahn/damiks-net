@@ -11,33 +11,22 @@ const headshotFile = headshotCandidates.find((name) =>
 ---
 
 <section class="hero wrap" id="about">
+  <div class="avatar" aria-hidden={headshotFile ? undefined : 'true'}>
+    {
+      headshotFile ? (
+        <img src={withBase(headshotFile)} alt={`Portrait of ${site.name}`} width="136" height="136" />
+      ) : (
+        <span class="monogram">DJ</span>
+      )
+    }
+  </div>
+
   <div class="hero-copy">
     <h1>{site.greeting}</h1>
     <p class="intro">{site.intro}</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href={site.x} target="_blank" rel="noopener noreferrer">
-        X (@ItsDamiks)
-      </a>
-      <a class="btn btn-secondary" href={site.linkedin} target="_blank" rel="noopener noreferrer">
-        LinkedIn
-      </a>
+    <div class="hero-actions">
+      <a href={site.x} target="_blank" rel="noopener noreferrer">X (@ItsDamiks)</a>
+      <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
-
-  <figure class="portrait-card">
-    <div class="portrait-frame">
-      {
-        headshotFile ? (
-          <img src={withBase(headshotFile)} alt={`Portrait of ${site.name}`} width="640" height="800" />
-        ) : (
-          <div class="monogram" aria-hidden="true">
-            DJ
-          </div>
-        )
-      }
-    </div>
-    <figcaption class="portrait-caption">
-      {headshotFile ? site.name : 'Portrait placeholder'}
-    </figcaption>
-  </figure>
 </section>
