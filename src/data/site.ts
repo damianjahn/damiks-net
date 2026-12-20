@@ -9,7 +9,7 @@ export const site = {
   greeting: "Hi, I'm Damian.",
   intro:
     'I spend my time exploring AI and tech, building small tools for myself, running and lifting, and listening to way too much Lady Gaga. Most of my day-to-day thoughts live on X, and LinkedIn has the work side.',
-  email: 'damian.jahn@icloud.com',
+  email: 'damian.jahn@damiks.net',
   linkedin: 'https://linkedin.com/in/damian-jahn',
   x: 'https://x.com/itsdamiks',
   xHandle: '@ItsDamiks',

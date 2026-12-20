@@ -32,8 +32,8 @@ export const linkGroups: LinkGroup[] = [
       },
       {
         name: 'Email',
-        href: 'mailto:damian.jahn@icloud.com',
-        detail: 'damian.jahn@icloud.com',
+        href: 'mailto:damian.jahn@damiks.net',
+        detail: 'damian.jahn@damiks.net',
         external: false,
       },
     ],
