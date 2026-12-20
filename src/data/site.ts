@@ -28,8 +28,8 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { href: '/#about', label: 'About' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#work', label: 'Work' },
-  { href: '/#links', label: 'Links' },
+  { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#work', label: 'Work' },
+  { href: '#links', label: 'Links' },
 ] as const;

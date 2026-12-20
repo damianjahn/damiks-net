@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 
 interface Props {
   title?: string;
@@ -9,8 +10,13 @@ interface Props {
 }
 
 const { title = site.title, description = site.description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href.replace(/\/$/, '') || site.url;
-const ogImage = new URL('/og.png', site.url).href;
+const siteOrigin = Astro.site ?? new URL(site.url);
+const canonicalPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonical = new URL(canonicalPath === '//' ? '/' : canonicalPath, siteOrigin).href;
+const ogImage = new URL(withBase('og.png'), siteOrigin).href;
+const pageUrl = new URL(withBase(), siteOrigin).href;
 ---
 
 <!doctype html>
@@ -22,16 +28,16 @@ const ogImage = new URL('/og.png', site.url).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <link rel="canonical" href={canonical === site.url ? `${site.url}/` : canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('favicon.ico')} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
     <meta name="theme-color" content="#2563EB" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.domain} />
     <meta property="og:locale" content={site.locale} />
-    <meta property="og:url" content={`${site.url}/`} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />

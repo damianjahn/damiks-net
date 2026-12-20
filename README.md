@@ -23,15 +23,21 @@ npm run build    # Production build into dist/
 npm run preview  # Serve the production build locally
 ```
 
+To reproduce the `testing` preview build locally:
+
+```bash
+ASTRO_SITE=https://damianjahn.github.io ASTRO_BASE=/damiks-net npm run build
+```
+
 ## `testing` → `production` workflow
 
 1. Open a pull request into **`testing`**.
 2. CI (`.github/workflows/ci.yml`) runs `astro check` and `astro build` on the pull request.
 3. After review, merge into `testing`.
 4. When `testing` looks right, promote it to **`production`** (merge or fast-forward).
-5. A push to `production` runs `.github/workflows/deploy.yml`, which builds the site and deploys it to GitHub Pages. The same workflow can also be started manually with **workflow_dispatch**.
+5. A push to `testing` or `production` runs `.github/workflows/deploy.yml`. The same workflow can also be started manually with **workflow_dispatch**.
 
-`testing` is the review branch. `production` is the live branch for [damiks.net](https://damiks.net).
+`testing` publishes a live preview to [https://damianjahn.github.io/damiks-net/](https://damianjahn.github.io/damiks-net/) and does not claim the custom domain. `production` publishes the live site to [https://damiks.net](https://damiks.net).
 
 ## Swap in a real headshot
 
@@ -97,7 +103,7 @@ node scripts/sync-feeds.mjs
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 3. After the first successful deploy from `production`, set the custom domain to `damiks.net` and enable **Enforce HTTPS** once DNS has propagated.
 
-`public/CNAME` already contains `damiks.net`, so GitHub Pages will keep the custom domain on each deploy.
+`public/CNAME` already contains `damiks.net`, so production deploys keep the custom domain. Preview deploys from `testing` remove `dist/CNAME` so they publish only to the GitHub Pages project URL.
 
 ### DNS records for `damiks.net`
 

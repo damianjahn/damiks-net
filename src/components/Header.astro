@@ -1,10 +1,13 @@
 ---
 import { navLinks, site } from '../data/site';
+import { withBase } from '../lib/paths';
+
+const homeHref = withBase();
 ---
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">
+    <a class="brand" href={homeHref}>
       <span class="brand-name">{site.name}</span>
       <span class="brand-domain">{site.domain}</span>
     </a>
@@ -13,7 +16,7 @@ import { navLinks, site } from '../data/site';
         {
           navLinks.map((link) => (
             <li>
-              <a href={link.href}>{link.label}</a>
+              <a href={`${homeHref}${link.href}`}>{link.label}</a>
             </li>
           ))
         }

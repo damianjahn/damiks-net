@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout title="Page not found — Damian Jahn" description="This page could not be found on damiks.net.">
@@ -10,7 +11,7 @@ import Footer from '../components/Footer.astro';
     <div>
       <h1>Page not found</h1>
       <p>The page you requested is not on damiks.net.</p>
-      <p><a class="btn btn-primary" href="/">Back to homepage</a></p>
+      <p><a class="btn btn-primary" href={withBase()}>Back to homepage</a></p>
     </div>
   </main>
   <Footer />

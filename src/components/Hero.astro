@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 
 const headshotCandidates = ['headshot.jpg', 'headshot.jpeg', 'headshot.png', 'headshot.webp'];
 const headshotFile = headshotCandidates.find((name) =>
@@ -32,7 +33,7 @@ const headshotFile = headshotCandidates.find((name) =>
     <div class="portrait-frame">
       {
         headshotFile ? (
-          <img src={`/${headshotFile}`} alt={`Portrait of ${site.name}`} width="640" height="800" />
+          <img src={withBase(headshotFile)} alt={`Portrait of ${site.name}`} width="640" height="800" />
         ) : (
           <div class="monogram" aria-hidden="true">
             DJ
