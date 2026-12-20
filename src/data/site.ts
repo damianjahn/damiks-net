@@ -21,7 +21,7 @@ export const site = {
   strava: 'https://www.strava.com/athletes/203557769',
   copyrightStartYear: 2018,
   building:
-    "Small tools and experiments I build to scratch my own itch, from personal trackers and study helpers to AI workflows. Right now it's mostly internal prototypes, and anything useful enough for other people will land here first.",
+    'I like building small tools and systems for myself instead of paying for one more bloated app. Most of this starts as personal experiments, and anything useful enough for other people will land here first.',
   startHereLead: "A few posts that capture what I'm into:",
 } as const;
 
