@@ -9,14 +9,15 @@ const homeHref = withBase();
   <div class="wrap header-inner">
     <a class="brand" href={homeHref}>
       <span class="brand-name">{site.name}</span>
-      <span class="brand-domain">{site.domain}</span>
     </a>
     <nav class="nav" aria-label="Primary">
       <ul class="nav-links">
         {
-          navLinks.map((link) => (
+          navLinks.map((link, index) => (
             <li>
-              <a href={`${homeHref}${link.href}`}>{link.label}</a>
+              <a href={`${homeHref}${link.href}`} data-nav-link class:list={{ 'is-active': index === 0 }}>
+                {link.label}
+              </a>
             </li>
           ))
         }
@@ -76,4 +77,31 @@ const homeHref = withBase();
   });
 
   syncToggle();
+
+  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+  const sections = navLinks
+    .map((link) => {
+      const id = link.hash.replace('#', '');
+      return id ? document.getElementById(id) : null;
+    })
+    .filter((section): section is HTMLElement => Boolean(section));
+
+  const setActive = (id: string) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.hash === `#${id}`);
+    });
+  };
+
+  if (sections.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActive(visible.target.id);
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0.15, 0.4, 0.7] },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
 </script>

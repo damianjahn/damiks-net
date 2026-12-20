@@ -20,7 +20,7 @@ export const linkGroups: LinkGroup[] = [
       {
         name: 'LinkedIn',
         href: 'https://linkedin.com/in/damian-jahn',
-        detail: 'Full profile & career updates',
+        detail: 'The work side',
         external: true,
         featured: true,
       },
@@ -43,12 +43,6 @@ export const linkGroups: LinkGroup[] = [
     title: 'Personal',
     links: [
       {
-        name: 'Instagram',
-        href: 'https://instagram.com/itsdamiks',
-        detail: '@itsdamiks',
-        external: true,
-      },
-      {
         name: 'X',
         href: 'https://x.com/itsdamiks',
         detail: '@ItsDamiks',
@@ -58,6 +52,12 @@ export const linkGroups: LinkGroup[] = [
         name: 'Threads',
         href: 'https://www.threads.com/@itsdamiks',
         detail: '@ItsDamiks',
+        external: true,
+      },
+      {
+        name: 'Instagram',
+        href: 'https://instagram.com/itsdamiks',
+        detail: '@itsdamiks',
         external: true,
       },
       {

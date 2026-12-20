@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+  index: string;
+}
+
+const { title, index } = Astro.props;
+---
+
+<div class="lab">
+  <span class="lab-bar" aria-hidden="true"></span>
+  <h2>{title}</h2>
+  <p class="lab-index">{index}</p>
+</div>

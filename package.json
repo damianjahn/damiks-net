@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal homepage and professional portfolio for Damian Jahn (damiks.net)",
+  "description": "Personal hub for Damian Jahn (damiks.net)",
   "engines": {
     "node": ">=22"
   },
@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "astro": "^7.5.2"
   },
   "devDependencies": {

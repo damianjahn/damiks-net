@@ -1,32 +1,40 @@
 ---
 import { linkGroups } from '../data/links';
 import Activity from './Activity.astro';
+import SectionHead from './SectionHead.astro';
 ---
 
-<section class="section wrap" id="links">
-  <p class="section-kicker">Connect</p>
-  <h2>Links</h2>
-  <div class="link-groups">
-    {
-      linkGroups.map((group) => (
-        <div class="link-group">
-          <h3 class="link-group-title">{group.title}</h3>
-          <div class:list={['link-group-grid', `link-group-${group.id}`]}>
-            {group.links.map((link) => (
-              <a
-                class:list={['card', 'link-card', { 'link-card-featured': link.featured }]}
-                href={link.href}
-                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >
-                {link.featured && <span class="link-badge">Primary</span>}
-                <h3 class="link-name">{link.name}</h3>
-                <p>{link.detail}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      ))
-    }
+<section class="section" id="links">
+  <div class="wrap section-grid">
+    <SectionHead title="Links" index="04 / 04" />
+    <div>
+      <div class="link-groups">
+        {
+          linkGroups.map((group) => (
+            <div class="link-group">
+              <h3 class="link-group-title">{group.title}</h3>
+              <ul class="link-list">
+                {group.links.map((link) => (
+                  <li>
+                    <a
+                      class="link-row"
+                      href={link.href}
+                      {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      <span class="link-copy">
+                        <span class="link-name">{link.name}</span>
+                        <span class="link-note">{link.detail}</span>
+                      </span>
+                      <span class="link-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <Activity />
+    </div>
   </div>
-  <Activity />
 </section>

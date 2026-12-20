@@ -1,7 +1,5 @@
 ---
 import { feedData } from '../data/feeds';
-import { featuredXPosts } from '../data/featured-x';
-import { site } from '../data/site';
 
 const formatDate = (value: string) =>
   new Intl.DateTimeFormat('en-GB', {
@@ -28,126 +26,52 @@ const excerpt = (text: string, max = 180) => {
   return `${clean.slice(0, max).trimEnd()}…`;
 };
 
-const hasLiveItems =
-  feedData.threads.length > 0 || feedData.strava.length > 0 || featuredXPosts.length > 0;
+const hasLiveItems = feedData.threads.length > 0 || feedData.strava.length > 0;
 ---
 
-<div class="activity" id="updates">
-  <p class="section-kicker">Recent updates</p>
-  <h3 class="activity-heading">Latest from around the web</h3>
+{
+  hasLiveItems && (
+    <div class="activity" id="updates">
+      <h3 class="activity-heading">Latest from around the web</h3>
 
-  {
-    !hasLiveItems ? (
-      <div class="activity-grid activity-fallback-grid">
-        <a class="card activity-cta" href={site.threads} target="_blank" rel="noopener noreferrer">
-          <h3 class="link-name">Threads</h3>
-          <p>Follow {site.threadsHandle} for the latest posts.</p>
-        </a>
-        <a class="card activity-cta" href={site.strava} target="_blank" rel="noopener noreferrer">
-          <h3 class="link-name">Strava</h3>
-          <p>See recent runs and activities.</p>
-        </a>
-        <a class="card activity-cta" href={site.x} target="_blank" rel="noopener noreferrer">
-          <h3 class="link-name">X</h3>
-          <p>Follow {site.xHandle} for posts and updates.</p>
-        </a>
-      </div>
-    ) : (
-      <>
+      {feedData.threads.length > 0 && (
         <div class="activity-block">
-          <div class="activity-block-head">
-            <h4>Threads</h4>
-            <a href={site.threads} target="_blank" rel="noopener noreferrer">
-              {site.threadsHandle}
-            </a>
-          </div>
-          {feedData.threads.length > 0 ? (
-            <div class="activity-grid">
-              {feedData.threads.map((post) => (
-                <a
-                  class="card activity-card"
-                  href={post.permalink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <p class="activity-meta">{formatDate(post.timestamp)}</p>
-                  <p>{excerpt(post.text || 'View this Threads post')}</p>
+          <h4>Threads</h4>
+          <ul class="activity-list">
+            {feedData.threads.map((post) => (
+              <li>
+                <a class="activity-row" href={post.permalink} target="_blank" rel="noopener noreferrer">
+                  <span class="activity-note">{formatDate(post.timestamp)}</span>
+                  <span class="activity-title">{excerpt(post.text || 'View this Threads post')}</span>
                 </a>
-              ))}
-            </div>
-          ) : (
-            <a class="card activity-cta" href={site.threads} target="_blank" rel="noopener noreferrer">
-              <h3 class="link-name">Follow on Threads</h3>
-              <p>Latest posts will appear here after the next sync.</p>
-            </a>
-          )}
+              </li>
+            ))}
+          </ul>
         </div>
+      )}
 
+      {feedData.strava.length > 0 && (
         <div class="activity-block">
-          <div class="activity-block-head">
-            <h4>Strava</h4>
-            <a href={site.strava} target="_blank" rel="noopener noreferrer">
-              Running & activities
-            </a>
-          </div>
-          {feedData.strava.length > 0 ? (
-            <div class="activity-grid">
-              {feedData.strava.map((activity) => (
-                <a
-                  class="card activity-card"
-                  href={activity.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <p class="activity-meta">
+          <h4>Strava</h4>
+          <ul class="activity-list">
+            {feedData.strava.map((activity) => (
+              <li>
+                <a class="activity-row" href={activity.url} target="_blank" rel="noopener noreferrer">
+                  <span class="activity-note">
                     {activity.type} · {formatDate(activity.date)}
-                  </p>
-                  <h3>{activity.name}</h3>
-                  <p>
+                  </span>
+                  <span class="activity-title">{activity.name}</span>
+                  <span class="activity-note">
                     {[formatDistance(activity.distanceMeters), formatDuration(activity.durationSeconds)]
                       .filter(Boolean)
                       .join(' · ')}
-                  </p>
+                  </span>
                 </a>
-              ))}
-            </div>
-          ) : (
-            <a class="card activity-cta" href={site.strava} target="_blank" rel="noopener noreferrer">
-              <h3 class="link-name">View Strava profile</h3>
-              <p>Public runs and workouts will appear here after the next sync.</p>
-            </a>
-          )}
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <div class="activity-block">
-          <div class="activity-block-head">
-            <h4>Featured on X</h4>
-            <a href={site.x} target="_blank" rel="noopener noreferrer">
-              {site.xHandle}
-            </a>
-          </div>
-          {featuredXPosts.length > 0 ? (
-            <div class="activity-grid">
-              {featuredXPosts.map((post) => (
-                <a
-                  class="card activity-card"
-                  href={post.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {post.date && <p class="activity-meta">{formatDate(post.date)}</p>}
-                  <p>{post.excerpt}</p>
-                </a>
-              ))}
-            </div>
-          ) : (
-            <a class="card activity-cta" href={site.x} target="_blank" rel="noopener noreferrer">
-              <h3 class="link-name">Follow on X</h3>
-              <p>See the latest posts from {site.xHandle}.</p>
-            </a>
-          )}
-        </div>
-      </>
-    )
-  }
-</div>
+      )}
+    </div>
+  )
+}
