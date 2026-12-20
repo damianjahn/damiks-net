@@ -1,8 +1,11 @@
 ---
 import { site } from '../data/site';
+import SectionHead from './SectionHead.astro';
 ---
 
-<section class="section wrap" id="building">
-  <h2>Building</h2>
-  <p class="building-copy">{site.building}</p>
+<section class="section section-wash" id="building">
+  <div class="wrap section-grid">
+    <SectionHead title="Building" index="02 / 04" />
+    <p class="building-copy">{site.building}</p>
+  </div>
 </section>

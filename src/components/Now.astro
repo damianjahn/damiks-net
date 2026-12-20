@@ -1,10 +1,13 @@
 ---
 import { nowItems } from '../data/now';
+import SectionHead from './SectionHead.astro';
 ---
 
-<section class="section wrap" id="now">
-  <h2>Now</h2>
-  <ul class="now-list">
-    {nowItems.map((item) => <li>{item}</li>)}
-  </ul>
+<section class="section" id="now">
+  <div class="wrap section-grid">
+    <SectionHead title="Now" index="01 / 04" />
+    <ul class="now-grid">
+      {nowItems.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
 </section>

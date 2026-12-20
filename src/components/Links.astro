@@ -1,35 +1,40 @@
 ---
 import { linkGroups } from '../data/links';
 import Activity from './Activity.astro';
+import SectionHead from './SectionHead.astro';
 ---
 
-<section class="section wrap" id="links">
-  <h2>Links</h2>
-  <div class="link-groups">
-    {
-      linkGroups.map((group) => (
-        <div class="link-group">
-          <h3 class="link-group-title">{group.title}</h3>
-          <ul class="plain-list">
-            {group.links.map((link) => (
-              <li>
-                <a
-                  class:list={['row-link', { 'row-link-accent': link.featured }]}
-                  href={link.href}
-                  {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  <span class="row-copy">
-                    <span class="row-title">{link.name}</span>
-                    <span class="row-note">{link.detail}</span>
-                  </span>
-                  <span class="row-arrow" aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+<section class="section" id="links">
+  <div class="wrap section-grid">
+    <SectionHead title="Links" index="04 / 04" />
+    <div>
+      <div class="link-groups">
+        {
+          linkGroups.map((group) => (
+            <div class="link-group">
+              <h3 class="link-group-title">{group.title}</h3>
+              <ul class="link-list">
+                {group.links.map((link) => (
+                  <li>
+                    <a
+                      class="link-row"
+                      href={link.href}
+                      {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      <span class="link-copy">
+                        <span class="link-name">{link.name}</span>
+                        <span class="link-note">{link.detail}</span>
+                      </span>
+                      <span class="link-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <Activity />
+    </div>
   </div>
-  <Activity />
 </section>
